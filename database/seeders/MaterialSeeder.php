@@ -1,0 +1,163 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Material;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+class MaterialSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $materials = [
+            [
+                'name_fr' => 'Tracteur John Deere 5055',
+                'name_ar' => 'جرار جون ديري 5055',
+                'slug' => Str::slug('Tracteur John Deere 5055') . '-' . rand(100, 999),
+                'description_fr' => 'Tracteur agricole robuste et fiable pour tous types de travaux de labour et de transport.',
+                'description_ar' => 'جرار زراعي قوي وموثوق لجميع أنواع أعمال الحرث والنقل.',
+                'specifications_fr' => 'Puissance: 55 CV, Consommation: 18L/h, Poids: 2.5T',
+                'category' => 'Tracteurs',
+                'price' => 250.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/tractor-rouge/500/350',
+            ],
+            [
+                'name_fr' => 'Tracteur Massey Ferguson 265',
+                'name_ar' => 'جرار ماسي فرغسون 265',
+                'slug' => Str::slug('Tracteur Massey Ferguson 265') . '-' . rand(100, 999),
+                'description_fr' => 'Tracteur polyvalent avec excellente maniabilité et grande capacité de travail.',
+                'description_ar' => 'جرار متعدد الاستخدامات مع قابلية تعامل ممتازة وقدرة عمل كبيرة.',
+                'specifications_fr' => 'Puissance: 65 CV, Consommation: 20L/h, Poids: 2.8T',
+                'category' => 'Tracteurs',
+                'price' => 280.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/tractor-vert/500/350',
+            ],
+            [
+                'name_fr' => 'Tracteur Fendt 724 Vario',
+                'name_ar' => 'جرار فيندت 724 فاريو',
+                'slug' => Str::slug('Tracteur Fendt 724') . '-' . rand(100, 999),
+                'description_fr' => 'Tracteur haut de gamme avec transmission variable. Idéal pour les grandes exploitations.',
+                'description_ar' => 'جرار راقي مع ناقل حركة متغير. مثالي للمزارع الكبيرة الحديثة.',
+                'specifications_fr' => 'Puissance: 240 CV, Boîte: CVT, Poids: 7.5T',
+                'category' => 'Tracteurs',
+                'price' => 450.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/tractor-moderne/500/350',
+            ],
+            [
+                'name_fr' => 'Pompe à eau centrifuge 5.5kW',
+                'name_ar' => 'مضخة مياه الطرد المركزي 5.5 كيلوواط',
+                'slug' => Str::slug('Pompe à eau centrifuge 5.5kW') . '-' . rand(100, 999),
+                'description_fr' => 'Pompe centrifuge performante pour irrigation agricole. Capacité de pompage élevée.',
+                'description_ar' => 'مضخة طرد مركزي عالية الأداء للري الزراعي. سعة ضخ عالية.',
+                'specifications_fr' => 'Puissance: 5.5kW, Débit: 60m³/h, Hauteur: 25m',
+                'category' => "Pompes d'eau",
+                'price' => 45.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/pompe-eau/500/350',
+            ],
+            [
+                'name_fr' => 'Pompe à eau solaire 2kW',
+                'name_ar' => 'مضخة مياه شمسية 2 كيلوواط',
+                'slug' => Str::slug('Pompe à eau solaire 2kW') . '-' . rand(100, 999),
+                'description_fr' => 'Pompe solaire pour irrigation hors-réseau. Parfaite pour les zones rurales.',
+                'description_ar' => 'مضخة شمسية للري خارج الشبكة. مثالية للمناطق الريفية.',
+                'specifications_fr' => 'Puissance: 2kW, Débit: 25m³/h, Panneaux: 4x500W',
+                'category' => "Pompes d'eau",
+                'price' => 80.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/pompe-solaire/500/350',
+            ],
+            [
+                'name_fr' => 'Engrais NPK 15-15-15 (50kg)',
+                'name_ar' => 'سماد NPK 15-15-15 (50 كغ)',
+                'slug' => Str::slug('Engrais NPK 15-15-15') . '-' . rand(100, 999),
+                'description_fr' => 'Engrais complet équilibré pour tous les types de cultures.',
+                'description_ar' => 'سماد متوازن كامل لجميع أنواع المحاصيل.',
+                'specifications_fr' => 'N15% P15% K15%, Sac: 50kg, Rendement: 1-2 hectares',
+                'category' => 'Engrais',
+                'price' => 35.00,
+                'unit' => 'Sac',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/engrais-npk/500/350',
+            ],
+            [
+                'name_fr' => 'Compost Organique Bio (40kg)',
+                'name_ar' => 'سماد عضوي طبيعي (40 كغ)',
+                'slug' => Str::slug('Compost Organique Bio') . '-' . rand(100, 999),
+                'description_fr' => 'Compost organique 100% naturel. Enrichit le sol en matière organique.',
+                'description_ar' => 'سماد عضوي طبيعي 100٪. يثري التربة بالمادة العضوية.',
+                'specifications_fr' => 'Matière organique: 45%, pH: 6.5-7.5, Sac: 40kg',
+                'category' => 'Engrais',
+                'price' => 25.00,
+                'unit' => 'Sac',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/compost-bio/500/350',
+            ],
+            [
+                'name_fr' => 'Charrue à disques 3 corps',
+                'name_ar' => 'محراث قرصي 3 أقراص',
+                'slug' => Str::slug('Charrue à disques 3 corps') . '-' . rand(100, 999),
+                'description_fr' => 'Charrue à disques robuste pour labour profond. Idéale pour préparer le sol.',
+                'description_ar' => 'محراث قرصي قوي للحرث العميق. مثالي لتحضير التربة.',
+                'specifications_fr' => 'Corps: 3, Profondeur: 30cm, Largeur: 1.2m, Poids: 350kg',
+                'category' => 'Outils',
+                'price' => 25.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/charrue-labour/500/350',
+            ],
+            [
+                'name_fr' => 'Semoir pneumatique 6 rangs',
+                'name_ar' => 'آلة بذر هوائية 6 صفوف',
+                'slug' => Str::slug('Semoir pneumatique 6 rangs') . '-' . rand(100, 999),
+                'description_fr' => 'Semoir de précision pour semis de céréales et légumineuses.',
+                'description_ar' => 'آلة بذر دقيقة للحبوب والبقوليات.',
+                'specifications_fr' => 'Rangs: 6, Écartement: 20cm, Trémie: 120L',
+                'category' => 'Équipements',
+                'price' => 40.00,
+                'unit' => 'Jour',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/semoir-agricole/500/350',
+            ],
+            [
+                'name_fr' => 'Graines Blé Dur Carioca (50kg)',
+                'name_ar' => 'بذور القمح الصلب كاريوكا (50 كغ)',
+                'slug' => Str::slug('Graines Blé Dur Carioca') . '-' . rand(100, 999),
+                'description_fr' => 'Semences certifiées de blé dur adapté au climat marocain. Haut rendement.',
+                'description_ar' => 'بذور معتمدة من القمح الصلب المناسبة للمناخ المغربي.',
+                'specifications_fr' => 'Variété: Carioca, Germination: 92%, Pureté: 98%, Sac: 50kg',
+                'category' => 'Semences',
+                'price' => 120.00,
+                'unit' => 'Sac',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/ble-dur/500/350',
+            ],
+            [
+                'name_fr' => 'Graines Maïs hybride F1 (25kg)',
+                'name_ar' => 'بذور الذرة الهجينة F1 (25 كغ)',
+                'slug' => Str::slug('Graines Maïs hybride F1') . '-' . rand(100, 999),
+                'description_fr' => 'Graines de maïs hybride haut rendement. Croissance rapide, adapté au Maroc.',
+                'description_ar' => 'بذور ذرة هجينة عالية الإنتاجية. نمو سريع، مناسبة للمغرب.',
+                'specifications_fr' => 'Hybride F1, Rendement: 8-10T/ha, Pureté: 99%, Sac: 25kg',
+                'category' => 'Semences',
+                'price' => 85.00,
+                'unit' => 'Sac',
+                'is_available' => true,
+                'image_url' => 'https://picsum.photos/seed/mais-graines/500/350',
+            ],
+        ];
+
+        foreach ($materials as $material) {
+            Material::create($material);
+        }
+    }
+}

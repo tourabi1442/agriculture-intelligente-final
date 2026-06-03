@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Agriculture Intelligente — Design System Tokens
+   Earthy / natural: forest greens, soil amber, sky accents
+   ============================================================ */
+
+:root {
+  --bg:          #eef2ea;
+  --bg-2:        #e6ece1;
+  --surface:     #ffffff;
+  --surface-2:   #f6f8f3;
+  --ink:         #16231b;
+  --ink-2:       #3a4a40;
+  --ink-3:       #6b7a70;
+  --line:        #dde4d8;
+  --line-2:      #ccd6c5;
+
+  --green:       #2f7d4f;
+  --green-deep:  #1f5d39;
+  --green-700:   #19492d;
+  --green-soft:  #9fc99f;
+  --green-tint:  #e3efe2;
+  --green-wash:  #eef6ec;
+
+  --soil:        #b5762f;
+  --soil-tint:   #f6ead7;
+  --sky:         #2f74b5;
+  --sky-tint:    #e2eef7;
+  --water:       #2f9fb5;
+  --water-tint:  #def0f3;
+  --gold:        #c9a227;
+  --gold-tint:   #f7f0d6;
+
+  --ok:          #2f7d4f;
+  --warn:        #c98a27;
+  --warn-tint:   #f8efd9;
+  --danger:      #c0492f;
+  --danger-tint: #f7e3dd;
+
+  --sans:  "Plus Jakarta Sans", system-ui, sans-serif;
+  --ar:    "Cairo", "Plus Jakarta Sans", sans-serif;
+  --mono:  "IBM Plex Mono", ui-monospace, monospace;
+
+  --r-sm:  8px;
+  --r:     14px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+  --shadow-sm: 0 1px 2px rgba(22,35,27,.06), 0 1px 3px rgba(22,35,27,.04);
+  --shadow:    0 2px 8px rgba(22,35,27,.06), 0 8px 24px rgba(22,35,27,.06);
+  --shadow-lg: 0 12px 40px rgba(22,35,27,.12);
+  --ring:  0 0 0 3px rgba(47,125,79,.18);
+}
+
+/* ── Global resets ── */
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[dir="rtl"] { font-family: var(--ar); }
+
+h1,h2,h3,h4 { margin: 0; line-height: 1.12; letter-spacing: -.02em; font-weight: 800; }
+p { margin: 0; }
+
+/* ── App shell ── */
+.agri-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ── Sidebar ── */
+.agri-sidebar {
+  width: 252px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.agri-sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,.62);
+  background: transparent;
+  transition: all .14s;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+
+.agri-sidebar-nav-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,.08);
+}
+
+.agri-sidebar-nav-link.active {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+}
+
+/* ── Cards ── */
+.agri-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Stat card ── */
+.agri-stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Chip / badge ── */
+.agri-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-700);
+}
+
+/* ── Buttons ── */
+.agri-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all .16s ease;
+  white-space: nowrap;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.agri-btn-primary {
+  background: var(--green);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.agri-btn-primary:hover {
+  background: var(--green-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.agri-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-2);
+}
+.agri-btn-ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--green-soft);
+}
+
+.agri-btn-outline {
+  background: transparent;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+}
+.agri-btn-outline:hover {
+  background: var(--green-tint);
+}
+
+/* ── Inputs ── */
+.agri-input, .agri-select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  padding: 11px 14px;
+  width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+.agri-input:focus, .agri-select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: var(--ring);
+}
+
+/* ── Page title area ── */
+.agri-page-header {
+  padding: 0 0 20px;
+}
+
+/* ── Fade-in animation ── */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.agri-route {
+  animation: riseIn .3s cubic-bezier(.2,.7,.2,1);
+}
+
+/* ── Mono text ── */
+.agri-mono {
+  font-family: var(--mono);
+}
+
+/* ── RTL layout support ── */
+[dir="rtl"] .agri-shell {
+  flex-direction: row-reverse;
+}
+[dir="rtl"] .agri-sidebar-nav-link {
+  text-align: right;
+}
+[dir="rtl"] .agri-sidebar-nav-link svg {
+  flex-shrink: 0;
+}
+/* Cairo font for Arabic body text */
+[dir="rtl"] body,
+[dir="rtl"] .agri-stat,
+[dir="rtl"] .agri-card,
+[dir="rtl"] .agri-chip,
+[dir="rtl"] .agri-btn {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+/* Flip logout icon in RTL */
+[dir="rtl"] .agri-shell [title="تسجيل الخروج"] svg {
+  transform: scaleX(-1);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 99px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--green-soft); }

@@ -118,7 +118,7 @@ export default function Meteo({ weatherData, regions, defaultRegion }) {
                         {t('meteo.title')}
                     </h2>
                     <p style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 2 }}>
-                        {today} · {weather.source?.includes('API') ? '🟢 En direct (OpenWeather)' : '🔵 Données simulées'}
+                        {today} · {weather.source?.includes('API') ? '🟢 En direct (Open-Meteo)' : '🔵 Données simulées'}
                     </p>
                 </div>
             }

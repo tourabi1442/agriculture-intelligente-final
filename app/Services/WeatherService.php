@@ -8,12 +8,24 @@ use Carbon\Carbon;
 
 class WeatherService
 {
-    protected string $apiKey;
-
-    public function __construct()
-    {
-        $this->apiKey = env('OPENWEATHER_API_KEY', '');
-    }
+    /**
+     * Official 12 regions of Morocco (2015 reform) with the coordinates of
+     * each region's capital city. Used to query the weather API.
+     */
+    protected array $coords = [
+        'Tanger-Tétouan-Al Hoceïma' => ['lat' => 35.7673, 'lon' =>  -5.7998], // Tanger
+        "L'Oriental"                => ['lat' => 34.6814, 'lon' =>  -1.9086], // Oujda
+        'Fès-Meknès'                => ['lat' => 34.0181, 'lon' =>  -5.0078], // Fès
+        'Rabat-Salé-Kénitra'        => ['lat' => 34.0208, 'lon' =>  -6.8416], // Rabat
+        'Béni Mellal-Khénifra'      => ['lat' => 32.3373, 'lon' =>  -6.3498], // Béni Mellal
+        'Casablanca-Settat'         => ['lat' => 33.5731, 'lon' =>  -7.5898], // Casablanca
+        'Marrakech-Safi'            => ['lat' => 31.6295, 'lon' =>  -7.9811], // Marrakech
+        'Drâa-Tafilalet'            => ['lat' => 30.9335, 'lon' =>  -6.9370], // Ouarzazate
+        'Souss-Massa'               => ['lat' => 30.4278, 'lon' =>  -9.5981], // Agadir
+        'Guelmim-Oued Noun'         => ['lat' => 28.9887, 'lon' => -10.0574], // Guelmim
+        'Laâyoune-Sakia El Hamra'   => ['lat' => 27.1253, 'lon' => -13.1625], // Laâyoune
+        'Dakhla-Oued Ed-Dahab'      => ['lat' => 23.7136, 'lon' => -15.9355], // Dakhla
+    ];
 
     /**
      * Get current weather and 5-day forecast for a given Moroccan region.
@@ -22,133 +34,132 @@ class WeatherService
     {
         $region = trim($region);
 
-        // If API key is set, attempt to fetch live data
-        if (!empty($this->apiKey)) {
-            try {
-                return $this->fetchLiveWeather($region);
-            } catch (\Exception $e) {
-                Log::error("OpenWeather API error: " . $e->getMessage() . ". Falling back to mock weather.");
-            }
+        try {
+            return $this->fetchLiveWeather($region);
+        } catch (\Exception $e) {
+            Log::error("Open-Meteo API error: " . $e->getMessage() . ". Falling back to mock weather.");
         }
 
-        // Fallback to high-quality mock data for Moroccan regions
+        // Fallback to offline data only if the API call fails (e.g. no internet)
         return $this->getMockWeather($region);
     }
 
     /**
-     * Fetch real data from OpenWeather API.
+     * Fetch real data from the free Open-Meteo API (no API key required).
+     *
+     * @see https://open-meteo.com/en/docs
      */
     protected function fetchLiveWeather(string $region): array
     {
-        // Official 12 regions of Morocco (2015 reform) + coordinates
-        $coords = [
-            'Tanger-Tétouan-Al Hoceïma' => ['lat' => 35.7673, 'lon' =>  -5.7998], // Tanger
-            "L'Oriental"                => ['lat' => 34.6814, 'lon' =>  -1.9086], // Oujda
-            'Fès-Meknès'                => ['lat' => 34.0181, 'lon' =>  -5.0078], // Fès
-            'Rabat-Salé-Kénitra'        => ['lat' => 34.0208, 'lon' =>  -6.8416], // Rabat
-            'Béni Mellal-Khénifra'      => ['lat' => 32.3373, 'lon' =>  -6.3498], // Béni Mellal
-            'Casablanca-Settat'         => ['lat' => 33.5731, 'lon' =>  -7.5898], // Casablanca
-            'Marrakech-Safi'            => ['lat' => 31.6295, 'lon' =>  -7.9811], // Marrakech
-            'Drâa-Tafilalet'            => ['lat' => 30.9335, 'lon' =>  -6.9370], // Ouarzazate
-            'Souss-Massa'               => ['lat' => 30.4278, 'lon' =>  -9.5981], // Agadir
-            'Guelmim-Oued Noun'         => ['lat' => 28.9887, 'lon' => -10.0574], // Guelmim
-            'Laâyoune-Sakia El Hamra'   => ['lat' => 27.1253, 'lon' => -13.1625], // Laâyoune
-            'Dakhla-Oued Ed-Dahab'      => ['lat' => 23.7136, 'lon' => -15.9355], // Dakhla
-        ];
+        $location = $this->coords[$region] ?? $this->coords['Rabat-Salé-Kénitra'];
 
-        $location = $coords[$region] ?? $coords['Rabat-Salé-Kénitra'];
-
-        // Fetch 5 day / 3 hour forecast
-        $response = Http::get("https://api.openweathermap.org/data/2.5/forecast", [
-            'lat' => $location['lat'],
-            'lon' => $location['lon'],
-            'appid' => $this->apiKey,
-            'units' => 'metric',
-            'lang' => 'fr', // return in French
+        $response = Http::timeout(10)->get('https://api.open-meteo.com/v1/forecast', [
+            'latitude'         => $location['lat'],
+            'longitude'        => $location['lon'],
+            'current'          => 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m',
+            'daily'            => 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,relative_humidity_2m_mean',
+            'timezone'         => 'auto',
+            'forecast_days'    => 5,
+            'wind_speed_unit'  => 'kmh',
         ]);
 
         if ($response->failed()) {
-            throw new \Exception("Failed to fetch weather from API.");
+            throw new \Exception("Failed to fetch weather from API (HTTP {$response->status()}).");
         }
 
         $data = $response->json();
-        $list = $data['list'] ?? [];
 
-        if (empty($list)) {
+        if (empty($data['current']) || empty($data['daily'])) {
             throw new \Exception("Invalid API response format.");
         }
 
-        // Current weather (first item in forecast)
-        $currentRaw = $list[0];
+        $cur   = $data['current'];
+        $daily = $data['daily'];
+
+        // ── Current conditions ──────────────────────────────
+        $curCode    = (int) ($cur['weather_code'] ?? 0);
         $current = [
-            'temp' => round($currentRaw['main']['temp'], 1),
-            'humidity' => $currentRaw['main']['humidity'],
-            'description' => ucfirst($currentRaw['weather'][0]['description'] ?? 'Ensoleillé'),
-            'icon' => $currentRaw['weather'][0]['icon'] ?? '01d',
-            'wind_speed' => round($currentRaw['wind']['speed'] * 3.6, 1), // convert m/s to km/h
-            'rain_prob' => round(($currentRaw['pop'] ?? 0) * 100), // probability of precipitation
+            'temp'        => round($cur['temperature_2m'] ?? 0, 1),
+            'humidity'    => (int) round($cur['relative_humidity_2m'] ?? 0),
+            'description' => $this->codeToDescription($curCode),
+            'icon'        => $this->codeToIcon($curCode),
+            'wind_speed'  => round($cur['wind_speed_10m'] ?? 0, 1), // already km/h
+            // Open-Meteo has no "current" precipitation probability — use today's daily max
+            'rain_prob'   => (int) round($daily['precipitation_probability_max'][0] ?? 0),
         ];
 
-        // Process 5-day daily forecast (grouping by date)
-        $dailyForecast = [];
-        foreach ($list as $item) {
-            $date = Carbon::parse($item['dt_txt'])->toDateString();
-            
-            // Skip today's date if it's already in the past to make sure we show upcoming days
-            if ($date === Carbon::now()->toDateString() && count($dailyForecast) > 0) {
-                continue;
-            }
-
-            if (!isset($dailyForecast[$date])) {
-                $dailyForecast[$date] = [
-                    'date' => $date,
-                    'temps' => [],
-                    'humidities' => [],
-                    'descriptions' => [],
-                    'icons' => [],
-                    'rain_mm' => 0.00,
-                ];
-            }
-
-            $dailyForecast[$date]['temps'][] = $item['main']['temp'];
-            $dailyForecast[$date]['humidities'][] = $item['main']['humidity'];
-            $dailyForecast[$date]['descriptions'][] = $item['weather'][0]['description'] ?? 'Ensoleillé';
-            $dailyForecast[$date]['icons'][] = $item['weather'][0]['icon'] ?? '01d';
-            
-            // Accumulate rain
-            if (isset($item['rain']['3h'])) {
-                $dailyForecast[$date]['rain_mm'] += $item['rain']['3h'];
-            }
-        }
-
-        // Format daily forecast to output average / max values
-        $formattedForecast = [];
-        $dayCounter = 0;
-        foreach ($dailyForecast as $date => $dayData) {
-            if ($dayCounter >= 5) break; // Limit to 5 days
-
-            $formattedForecast[] = [
-                'date' => $date,
-                'temp_min' => round(min($dayData['temps']), 1),
-                'temp_max' => round(max($dayData['temps']), 1),
-                'humidity' => round(array_sum($dayData['humidities']) / count($dayData['humidities'])),
-                'description' => ucfirst($this->getMostFrequent($dayData['descriptions'])),
-                'icon' => $this->getMostFrequent($dayData['icons']),
-                'rain_mm' => round($dayData['rain_mm'], 1),
+        // ── 5-day daily forecast ────────────────────────────
+        $forecast = [];
+        $dates = $daily['time'] ?? [];
+        foreach ($dates as $i => $date) {
+            $code = (int) ($daily['weather_code'][$i] ?? 0);
+            $forecast[] = [
+                'date'        => $date,
+                'temp_min'    => round($daily['temperature_2m_min'][$i] ?? 0, 1),
+                'temp_max'    => round($daily['temperature_2m_max'][$i] ?? 0, 1),
+                'humidity'    => (int) round($daily['relative_humidity_2m_mean'][$i] ?? 0),
+                'description' => $this->codeToDescription($code),
+                'icon'        => $this->codeToIcon($code),
+                'rain_mm'     => round($daily['precipitation_sum'][$i] ?? 0, 1),
             ];
-            $dayCounter++;
         }
 
         return [
-            'region' => $region,
-            'source' => 'OpenWeather API',
-            'current' => $current,
-            'forecast' => $formattedForecast,
+            'region'   => $region,
+            'source'   => 'Open-Meteo API',
+            'current'  => $current,
+            'forecast' => $forecast,
         ];
     }
 
     /**
+     * Map a WMO weather interpretation code to a French description.
+     *
+     * @see https://open-meteo.com/en/docs (WMO Weather interpretation codes)
+     */
+    protected function codeToDescription(int $code): string
+    {
+        return match (true) {
+            $code === 0            => 'Ciel dégagé',
+            $code === 1            => 'Plutôt dégagé',
+            $code === 2            => 'Partiellement nuageux',
+            $code === 3            => 'Couvert',
+            in_array($code, [45, 48])         => 'Brouillard',
+            in_array($code, [51, 53, 55])     => 'Bruine',
+            in_array($code, [56, 57])         => 'Bruine verglaçante',
+            in_array($code, [61, 63, 65])     => 'Pluie',
+            in_array($code, [66, 67])         => 'Pluie verglaçante',
+            in_array($code, [71, 73, 75, 77]) => 'Neige',
+            in_array($code, [80, 81, 82])     => 'Averses de pluie',
+            in_array($code, [85, 86])         => 'Averses de neige',
+            $code === 95           => 'Orage',
+            in_array($code, [96, 99])         => 'Orage avec grêle',
+            default                => 'Conditions variables',
+        };
+    }
+
+    /**
+     * Map a WMO weather code to an OpenWeather-style icon code, so the existing
+     * frontend (which expects codes like '01d', '09d') keeps working unchanged.
+     */
+    protected function codeToIcon(int $code): string
+    {
+        return match (true) {
+            $code === 0                       => '01d', // clear → sun
+            in_array($code, [1, 2])           => '02d', // partly cloudy
+            $code === 3                       => '04d', // overcast → cloud
+            in_array($code, [45, 48])         => '50d', // fog → mist
+            in_array($code, [51, 53, 55, 56, 57, 80, 81, 82]) => '09d', // drizzle / showers
+            in_array($code, [61, 63, 65, 66, 67])             => '10d', // rain
+            in_array($code, [71, 73, 75, 77, 85, 86])         => '13d', // snow
+            in_array($code, [95, 96, 99])     => '11d', // thunderstorm
+            default                           => '01d',
+        };
+    }
+
+    /**
      * Serve realistic mock data tailored for Moroccan agricultural regions.
+     * Used only as an offline fallback when the live API is unreachable.
      */
     protected function getMockWeather(string $region): array
     {
@@ -222,15 +233,15 @@ class WeatherService
         $forecast = [];
         for ($i = 0; $i < 5; $i++) {
             $date = Carbon::now()->addDays($i)->toDateString();
-            
+
             // Add slight variance to daily temperatures
             $tempOffset = rand(-30, 40) / 10; // -3.0°C to +4.0°C
             $dayTempMin = round($template['base_temp'] - 6 + ($tempOffset / 2), 1);
             $dayTempMax = round($template['base_temp'] + 4 + $tempOffset, 1);
-            
+
             // Determine if it rains on this mock day
             $isRainy = (rand(1, 100) <= $template['rain_chance']);
-            
+
             if ($isRainy && $i > 0) { // Keep today mostly sunny unless high chance
                 $rain_mm = round(rand(20, 120) / 10, 1); // 2.0mm to 12.0mm
                 $description = 'Averses de Pluie';
@@ -267,16 +278,5 @@ class WeatherService
             ],
             'forecast' => $forecast,
         ];
-    }
-
-    /**
-     * Utility method to find the most frequent value in an array.
-     */
-    protected function getMostFrequent(array $arr): string
-    {
-        if (empty($arr)) return '';
-        $values = array_count_values($arr);
-        arsort($values);
-        return (string) key($values);
     }
 }

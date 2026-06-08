@@ -752,5 +752,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call(MaterialSeeder::class);
         $this->call(ToolSeeder::class);
+
+        // Bulk demo data so every page looks full (extra farmers, cultures,
+        // irrigation history, notifications, and market products).
+        $this->call(DemoDataSeeder::class);
     }
 }

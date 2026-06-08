@@ -98,6 +98,17 @@ const DICT = {
   'cult.empty_title':     { fr: 'Aucune culture enregistrée', ar: 'لا توجد محاصيل مسجلة' },
   'cult.empty_sub':       { fr: 'Ajoutez votre première culture pour commencer le suivi.', ar: 'أضف أول محصول لبدء المتابعة.' },
   'cult.empty_btn':       { fr: 'Ajouter ma première culture', ar: 'إضافة أول محصول' },
+  'cult.total':           { fr: 'Total Cultures',        ar: 'إجمالي المحاصيل' },
+  'cult.surface_short':   { fr: 'Surface',               ar: 'المساحة' },
+  'cult.plantation_short':{ fr: 'Plantation',            ar: 'الزراعة' },
+  'cult.delete_confirm':  { fr: 'Supprimer cette culture ?', ar: 'حذف هذا المحصول؟' },
+
+  // ── Growing seasons (DB values → translations) ────────────
+  'season.Automne/Hiver':     { fr: 'Automne/Hiver',     ar: 'خريف/شتاء' },
+  'season.Printemps':         { fr: 'Printemps',         ar: 'ربيع' },
+  'season.Printemps/Été':     { fr: 'Printemps/Été',     ar: 'ربيع/صيف' },
+  "season.Toute l'année":     { fr: "Toute l'année",     ar: 'طوال السنة' },
+  'season.Automne/Printemps': { fr: 'Automne/Printemps', ar: 'خريف/ربيع' },
 
   // ── Irrigation ────────────────────────────────────────────
   'irr.title':            { fr: 'Smart Irrigation',      ar: 'الري الذكي' },
@@ -131,6 +142,7 @@ const DICT = {
   'irr.optimised':        { fr: 'Optimisé pluie',        ar: 'محسّن (أمطار)' },
   'irr.water_btn':        { fr: '✅ Arroser',            ar: '✅ سقي' },
   'irr.no_water':         { fr: '⏸️ Pas besoin',        ar: '⏸️ غير ضروري' },
+  'irr.delete_confirm':   { fr: 'Annuler cet arrosage planifié ?', ar: 'إلغاء هذا الري المجدول؟' },
 
   // ── Prices ────────────────────────────────────────────────
   'price.title':          { fr: 'Prix du Marché Agricole', ar: 'أسعار السوق الزراعية' },

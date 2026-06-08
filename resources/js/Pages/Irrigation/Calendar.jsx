@@ -33,6 +33,13 @@ const inputSt = {
 };
 
 export default function IrrigationCalendar({ irrigations, cultures, todayRecommendations, todayDate }) {
+    const { t, isAr } = useLanguage();
+    const arFont = isAr ? { fontFamily: "'Cairo', sans-serif" } : {};
+
+    // Localized helpers for DB-sourced content.
+    const cropName = (ct) => (isAr ? ct.name_ar : ct.name_fr);
+    const fmtDate  = (d, opts) => new Date(d).toLocaleDateString(isAr ? 'ar-MA' : 'fr-FR', opts);
+
     const [showForm, setShowForm]         = useState(false);
     const [recommendation, setRec]        = useState(null);
     const [loadingRec, setLoadingRec]     = useState(false);
@@ -61,10 +68,7 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
     };
 
     const completeIrrigation = (id) => router.post(route('irrigations.complete', id));
-    const deleteIrrigation   = (id) => { if (confirm('Annuler cet arrosage planifié ?')) router.delete(route('irrigations.destroy', id)); };
-
-    const { t, isAr } = useLanguage();
-    const arFont = isAr ? { fontFamily: "'Cairo', sans-serif" } : {};
+    const deleteIrrigation   = (id) => { if (confirm(t('irr.delete_confirm'))) router.delete(route('irrigations.destroy', id)); };
 
     const scheduled = irrigations.filter(i => i.status === 'Scheduled');
     const completed  = irrigations.filter(i => i.status === 'Completed');
@@ -94,48 +98,48 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
             {/* Modal */}
             {showForm && (
                 <div onClick={() => { setShowForm(false); setRec(null); }} style={{ position: 'fixed', inset: 0, background: 'rgba(22,35,27,.45)', backdropFilter: 'blur(4px)', display: 'grid', placeItems: 'center', zIndex: 100 }}>
-                    <div onClick={e => e.stopPropagation()} className="agri-card agri-route" style={{ width: 500, padding: 28, boxShadow: 'var(--shadow-lg)' }}>
+                    <div onClick={e => e.stopPropagation()} className="agri-card agri-route" style={{ width: 500, padding: 28, boxShadow: 'var(--shadow-lg)', ...arFont }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 22 }}>
-                            <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--water)' }}>💧 Planifier un Arrosage</h3>
+                            <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--water)' }}>{t('irr.modal_title')}</h3>
                             <button onClick={() => { setShowForm(false); setRec(null); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--ink-3)', display: 'grid', placeItems: 'center' }}><Icon name="x" size={18} /></button>
                         </div>
 
                         <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                             <div>
-                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>Culture à arroser</label>
+                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>{t('irr.culture')}</label>
                                 <select style={inputSt} value={data.culture_id} onChange={handleCultureChange}>
-                                    <option value="">— Choisir une culture —</option>
-                                    {cultures.map(c => <option key={c.id} value={c.id}>{c.crop_type.name_fr} — {c.surface} ha</option>)}
+                                    <option value="">{t('irr.select_cult')}</option>
+                                    {cultures.map(c => <option key={c.id} value={c.id}>{cropName(c.crop_type)} — {c.surface} ha</option>)}
                                 </select>
                                 {errors.culture_id && <span style={{ fontSize: 12, color: 'var(--danger)' }}>{errors.culture_id}</span>}
                             </div>
 
                             <div>
-                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>Date d'arrosage</label>
+                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>{t('irr.date')}</label>
                                 <input type="date" style={inputSt} value={data.scheduled_date} onChange={handleDateChange} />
                             </div>
 
                             {/* AI recommendation banner */}
                             {loadingRec && (
                                 <div style={{ padding: '14px 16px', background: 'var(--water-tint)', borderRadius: 12, fontSize: 13, color: 'var(--water)', fontWeight: 600, textAlign: 'center' }}>
-                                    ⏳ Calcul de la recommandation intelligente…
+                                    {t('irr.smart_calc')}
                                 </div>
                             )}
 
                             {recommendation && !loadingRec && (
                                 <div style={{ padding: '16px', background: recommendation.is_smart_adjusted ? 'var(--sky-tint)' : 'var(--green-tint)', borderRadius: 14, border: `1px solid ${recommendation.is_smart_adjusted ? 'rgba(47,116,181,.2)' : 'var(--green-soft)'}` }}>
                                     <div style={{ fontWeight: 800, fontSize: 14, marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                                        {recommendation.is_smart_adjusted ? '🌧️ Ajusté automatiquement (pluie prévue)' : '✅ Recommandation standard'}
+                                        {recommendation.is_smart_adjusted ? t('irr.smart_adj') : t('irr.smart_std')}
                                     </div>
                                     <p style={{ fontSize: 13, color: 'var(--ink-2)', marginBottom: 12, lineHeight: 1.5 }}>{recommendation.reason}</p>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8, textAlign: 'center' }}>
                                         {[
-                                            { label: 'Eau (mm)',   value: recommendation.recommended_mm, color: 'var(--water)' },
-                                            { label: 'Total (L)',  value: recommendation.total_liters?.toLocaleString(), color: 'var(--ink)' },
-                                            { label: 'Pluie',     value: `${recommendation.rain_forecast_mm} mm`, color: 'var(--sky)' },
+                                            { label: t('irr.water_mm'), value: recommendation.recommended_mm, color: 'var(--water)' },
+                                            { label: t('irr.total_l'),  value: recommendation.total_liters?.toLocaleString(), color: 'var(--ink)' },
+                                            { label: t('irr.rain'),     value: `${recommendation.rain_forecast_mm} mm`, color: 'var(--sky)' },
                                         ].map(({ label, value, color }) => (
                                             <div key={label} style={{ background: 'rgba(255,255,255,.7)', borderRadius: 10, padding: '10px' }}>
-                                                <div style={{ fontSize: 10, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase' }}>{label}</div>
+                                                <div style={{ fontSize: 10, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase', ...arFont }}>{label}</div>
                                                 <div style={{ fontSize: 18, fontWeight: 800, color, marginTop: 4 }}>{value}</div>
                                             </div>
                                         ))}
@@ -144,18 +148,18 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
                             )}
 
                             <div>
-                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>Quantité d'eau (mm / litre/m²)</label>
+                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>{t('irr.qty')}</label>
                                 <input type="number" step="0.01" style={inputSt} value={data.water_quantity} onChange={e => setData('water_quantity', e.target.value)} placeholder="Ex: 5.50" />
                                 {errors.water_quantity && <span style={{ fontSize: 12, color: 'var(--danger)' }}>{errors.water_quantity}</span>}
                             </div>
 
                             <div>
-                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>Notes (optionnel)</label>
-                                <textarea style={{ ...inputSt, resize: 'none' }} rows={2} value={data.notes} onChange={e => setData('notes', e.target.value)} placeholder="Observations sur la parcelle, état du sol…" />
+                                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', display: 'block', marginBottom: 6 }}>{t('irr.notes')}</label>
+                                <textarea style={{ ...inputSt, resize: 'none' }} rows={2} value={data.notes} onChange={e => setData('notes', e.target.value)} placeholder={t('irr.notes_ph')} />
                             </div>
 
                             <button type="submit" disabled={processing} style={{ padding: '12px', borderRadius: 999, border: 'none', background: 'var(--water)', color: '#fff', fontFamily: 'inherit', fontWeight: 700, fontSize: 14, cursor: processing ? 'not-allowed' : 'pointer', opacity: processing ? .6 : 1, marginTop: 4 }}>
-                                {processing ? 'Enregistrement…' : '💧 Planifier cet arrosage'}
+                                {processing ? t('irr.processing') : `💧 ${t('irr.submit')}`}
                             </button>
                         </form>
                     </div>
@@ -167,8 +171,8 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
                 <div style={{ marginBottom: 24 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--water)', display: 'inline-block' }} />
-                        <p style={{ fontSize: 11.5, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
-                            Recommandations Intelligentes du Jour — {todayDate}
+                        <p style={{ fontSize: 11.5, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase', ...arFont }}>
+                            {t('irr.reco_day')} — {todayDate}
                         </p>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14 }}>
@@ -179,10 +183,10 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
                             return (
                                 <div key={c.id} className="agri-card" style={{ padding: 18, background: isAdjusted ? 'var(--sky-tint)' : 'var(--surface)', borderColor: isAdjusted ? 'rgba(47,116,181,.2)' : 'var(--line)' }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                                        <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>{c.crop_type.name_fr}</div>
+                                        <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)', ...arFont }}>{cropName(c.crop_type)}</div>
                                         {isAdjusted && (
-                                            <span style={{ padding: '3px 9px', borderRadius: 999, fontSize: 11, fontWeight: 700, background: 'var(--sky)', color: '#fff' }}>
-                                                🌧️ Optimisé
+                                            <span style={{ padding: '3px 9px', borderRadius: 999, fontSize: 11, fontWeight: 700, background: 'var(--sky)', color: '#fff', ...arFont }}>
+                                                🌧️ {t('irr.optimised')}
                                             </span>
                                         )}
                                     </div>
@@ -192,8 +196,8 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
                                             <Icon name="droplet" size={14} />
                                             <span style={{ fontSize: 16, fontWeight: 800, color: 'var(--water)', fontFamily: 'var(--mono)' }}>{rec.recommended_mm} mm</span>
                                         </div>
-                                        <span style={{ fontSize: 12, fontWeight: 700, color: rec.should_water ? 'var(--green)' : 'var(--warn)' }}>
-                                            {rec.should_water ? '✅ Arroser' : '⏸️ Pas besoin'}
+                                        <span style={{ fontSize: 12, fontWeight: 700, color: rec.should_water ? 'var(--green)' : 'var(--warn)', ...arFont }}>
+                                            {rec.should_water ? t('irr.water_btn') : t('irr.no_water')}
                                         </span>
                                     </div>
                                 </div>
@@ -207,15 +211,15 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
             <div style={{ marginBottom: 24 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--warn)', display: 'inline-block', animation: 'pulse 2s infinite' }} />
-                    <p style={{ fontSize: 11.5, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
-                        Arrosages Planifiés ({scheduled.length})
+                    <p style={{ fontSize: 11.5, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase', ...arFont }}>
+                        {t('irr.scheduled')} ({scheduled.length})
                     </p>
                 </div>
 
                 {scheduled.length === 0 ? (
-                    <div className="agri-card" style={{ padding: '32px', textAlign: 'center', color: 'var(--ink-3)' }}>
+                    <div className="agri-card" style={{ padding: '32px', textAlign: 'center', color: 'var(--ink-3)', ...arFont }}>
                         <Icon name="calendar" size={36} />
-                        <p style={{ marginTop: 10, fontSize: 14 }}>Aucun arrosage planifié.</p>
+                        <p style={{ marginTop: 10, fontSize: 14 }}>{t('irr.none_scheduled')}</p>
                     </div>
                 ) : (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -226,23 +230,23 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
                                         <Icon name={ir.is_smart_adjusted ? 'rain' : 'droplet'} size={20} />
                                     </div>
                                     <div>
-                                        <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>
-                                            {ir.culture.crop_type.name_fr}
-                                            {ir.is_smart_adjusted && <span style={{ marginLeft: 8, fontSize: 11, color: 'var(--sky)', fontWeight: 700 }}>(Optimisé pluie)</span>}
+                                        <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)', ...arFont }}>
+                                            {cropName(ir.culture.crop_type)}
+                                            {ir.is_smart_adjusted && <span style={{ marginInlineStart: 8, fontSize: 11, color: 'var(--sky)', fontWeight: 700 }}>({t('irr.optimised')})</span>}
                                         </div>
                                         <div style={{ fontSize: 12.5, color: 'var(--ink-3)', marginTop: 3, fontFamily: 'var(--mono)' }}>
-                                            📅 {new Date(ir.scheduled_date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} · {ir.water_quantity} mm
-                                            {ir.rain_forecast_mm > 0 && ` · Pluie: ${ir.rain_forecast_mm} mm`}
+                                            📅 {fmtDate(ir.scheduled_date, { weekday: 'long', day: 'numeric', month: 'long' })} · {ir.water_quantity} mm
+                                            {ir.rain_forecast_mm > 0 && ` · ${t('irr.rain')}: ${ir.rain_forecast_mm} mm`}
                                         </div>
                                         {ir.notes && <div style={{ fontSize: 12, color: 'var(--ink-3)', marginTop: 3 }}>{ir.notes}</div>}
                                     </div>
                                 </div>
                                 <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                                    <button onClick={() => completeIrrigation(ir.id)} style={{ padding: '8px 14px', borderRadius: 999, border: 'none', background: 'var(--green)', color: '#fff', fontFamily: 'inherit', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5 }}>
-                                        <Icon name="check" size={13} /> Fait
+                                    <button onClick={() => completeIrrigation(ir.id)} style={{ padding: '8px 14px', borderRadius: 999, border: 'none', background: 'var(--green)', color: '#fff', fontFamily: isAr ? "'Cairo', sans-serif" : 'inherit', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5 }}>
+                                        <Icon name="check" size={13} /> {t('irr.done')}
                                     </button>
-                                    <button onClick={() => deleteIrrigation(ir.id)} style={{ padding: '8px 12px', borderRadius: 999, border: '1px solid var(--danger-tint)', background: 'var(--danger-tint)', color: 'var(--danger)', fontFamily: 'inherit', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5 }}>
-                                        <Icon name="trash" size={13} /> Annuler
+                                    <button onClick={() => deleteIrrigation(ir.id)} style={{ padding: '8px 12px', borderRadius: 999, border: '1px solid var(--danger-tint)', background: 'var(--danger-tint)', color: 'var(--danger)', fontFamily: isAr ? "'Cairo', sans-serif" : 'inherit', fontWeight: 700, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5 }}>
+                                        <Icon name="trash" size={13} /> {t('irr.cancel')}
                                     </button>
                                 </div>
                             </div>
@@ -255,13 +259,13 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
             <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--green)', display: 'inline-block' }} />
-                    <p style={{ fontSize: 11.5, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase' }}>
-                        Historique Complété ({completed.length})
+                    <p style={{ fontSize: 11.5, fontFamily: 'var(--mono)', color: 'var(--ink-3)', letterSpacing: '.06em', textTransform: 'uppercase', ...arFont }}>
+                        {t('irr.completed')} ({completed.length})
                     </p>
                 </div>
                 {completed.length === 0 ? (
-                    <div className="agri-card" style={{ padding: '24px', textAlign: 'center', color: 'var(--ink-3)', fontSize: 14 }}>
-                        Aucun arrosage complété.
+                    <div className="agri-card" style={{ padding: '24px', textAlign: 'center', color: 'var(--ink-3)', fontSize: 14, ...arFont }}>
+                        {t('irr.none_completed')}
                     </div>
                 ) : (
                     <div className="agri-card" style={{ overflow: 'hidden' }}>
@@ -270,15 +274,15 @@ export default function IrrigationCalendar({ irrigations, cultures, todayRecomme
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                     <span style={{ color: 'var(--green)', display: 'flex' }}><Icon name="check" size={16} /></span>
                                     <div>
-                                        <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink-2)' }}>{ir.culture.crop_type.name_fr}</div>
+                                        <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink-2)', ...arFont }}>{cropName(ir.culture.crop_type)}</div>
                                         <div style={{ fontSize: 12, color: 'var(--ink-3)', fontFamily: 'var(--mono)' }}>
-                                            {new Date(ir.scheduled_date).toLocaleDateString('fr-FR')} · {ir.water_quantity} mm
+                                            {fmtDate(ir.scheduled_date)} · {ir.water_quantity} mm
                                         </div>
                                     </div>
                                 </div>
                                 {ir.is_smart_adjusted && (
-                                    <span style={{ padding: '3px 10px', borderRadius: 999, fontSize: 11, fontWeight: 700, background: 'var(--sky-tint)', color: 'var(--sky)' }}>
-                                        💡 Eau économisée
+                                    <span style={{ padding: '3px 10px', borderRadius: 999, fontSize: 11, fontWeight: 700, background: 'var(--sky-tint)', color: 'var(--sky)', ...arFont }}>
+                                        {t('irr.water_saved')}
                                     </span>
                                 )}
                             </div>

@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, usePage } from '@inertiajs/react';
 import axios from 'axios';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -37,7 +37,7 @@ function Icon({ name, size = 20, color = 'currentColor' }) {
 }
 
 /* ── Stat card ────────────────────────────────────────────── */
-function StatCard({ icon, label, value, tone = 'green', trend }) {
+function StatCard({ icon, label, value, tone = 'green', trend, index = 0 }) {
     const tones = {
         green: ['var(--green-tint)', 'var(--green-deep)'],
         sky:   ['var(--sky-tint)',   'var(--sky)'],
@@ -47,8 +47,37 @@ function StatCard({ icon, label, value, tone = 'green', trend }) {
         warn:  ['var(--warn-tint)',  'var(--warn)'],
     };
     const [bg, fg] = tones[tone] || tones.green;
+    const [displayValue, setDisplayValue] = useState(value);
+
+    useEffect(() => {
+        const raw = String(value);
+        const num = parseFloat(raw.replace(/[^\d.]/g, ''));
+        const suffix = raw.replace(/^[\d.,\s  ]+/, '');
+        if (isNaN(num) || num === 0) return;
+
+        const duration = 1000;
+        const delay = index * 100;
+        const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
+        let startTime = null;
+        let rafId;
+
+        const animate = (timestamp) => {
+            if (startTime === null) startTime = timestamp + delay;
+            if (timestamp < startTime) { rafId = requestAnimationFrame(animate); return; }
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const current = Math.round(easeOutQuart(progress) * num);
+            setDisplayValue(suffix ? `${current} ${suffix}` : String(current));
+            if (progress < 1) { rafId = requestAnimationFrame(animate); }
+            else { setDisplayValue(value); }
+        };
+
+        rafId = requestAnimationFrame(animate);
+        return () => cancelAnimationFrame(rafId);
+    }, [value, index]);
+
     return (
-        <div className="agri-stat">
+        <div className={`agri-stat agri-stat-${index}`}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ width: 42, height: 42, borderRadius: 12, background: bg, color: fg, display: 'grid', placeItems: 'center' }}>
                     <Icon name={icon} size={21} color={fg} />
@@ -61,7 +90,7 @@ function StatCard({ icon, label, value, tone = 'green', trend }) {
                 )}
             </div>
             <div>
-                <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-.02em', color: 'var(--ink)' }}>{value}</div>
+                <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-.02em', color: 'var(--ink)' }}>{displayValue}</div>
                 <div style={{ fontSize: 13, color: 'var(--ink-3)', marginTop: 2 }}>{label}</div>
             </div>
         </div>
@@ -158,7 +187,9 @@ export default function Dashboard({ weather, stats, notifications, unreadCount }
                 {/* ── Greeting banner ──────────────────────────── */}
                 <div style={{
                     padding: '24px 28px',
-                    background: 'linear-gradient(120deg, var(--green-700) 0%, var(--green) 100%)',
+                    background: 'linear-gradient(120deg, var(--green-700) 0%, var(--green) 45%, #3a9e68 55%, var(--green-700) 100%)',
+                    backgroundSize: '300% 100%',
+                    animation: 'shimmer 8s linear infinite',
                     borderRadius: 'var(--r-xl)',
                     color: '#fff',
                     display: 'flex',
@@ -204,19 +235,27 @@ export default function Dashboard({ weather, stats, notifications, unreadCount }
 
                 {/* ── Stats row ─────────────────────────────────── */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
-                    {user.role === 'farmer' ? (
+                    {!stats ? (
+                        [0,1,2,3].map(i => (
+                            <div key={i} className="agri-stat" style={{ gap: 0 }}>
+                                <div className="agri-skeleton" style={{ width: 42, height: 42, borderRadius: 12, marginBottom: 14 }} />
+                                <div className="agri-skeleton" style={{ height: 28, width: '55%', marginBottom: 8 }} />
+                                <div className="agri-skeleton" style={{ height: 13, width: '75%' }} />
+                            </div>
+                        ))
+                    ) : user.role === 'farmer' ? (
                         <>
-                            <StatCard icon="layers" label={t('dash.surface')} value={`${stats.totalSurface} ha`} tone="green" trend={{ up: true, v: '+2 ha' }} />
-                            <StatCard icon="sprout" label={t('dash.crops')} value={stats.activeCropsCount} tone="soil" />
-                            <StatCard icon="droplet" label={t('dash.irrigations')} value={stats.completedWaterings} tone="water" />
-                            <StatCard icon="leaf" label={t('dash.water_saved')} value={`${stats.litersSaved.toLocaleString()} L`} tone="sky" trend={{ up: true, v: '-12%' }} />
+                            <StatCard index={0} icon="layers" label={t('dash.surface')} value={`${stats.totalSurface} ha`} tone="green" trend={{ up: true, v: '+2 ha' }} />
+                            <StatCard index={1} icon="sprout" label={t('dash.crops')} value={stats.activeCropsCount} tone="soil" />
+                            <StatCard index={2} icon="droplet" label={t('dash.irrigations')} value={stats.completedWaterings} tone="water" />
+                            <StatCard index={3} icon="leaf" label={t('dash.water_saved')} value={`${stats.litersSaved.toLocaleString()} L`} tone="sky" trend={{ up: true, v: '-12%' }} />
                         </>
                     ) : (
                         <>
-                            <StatCard icon="users" label={t('dash.farmers')} value={stats.totalFarmers} tone="green" trend={{ up: true, v: '+8%' }} />
-                            <StatCard icon="sprout" label={t('dash.global_crops')} value={stats.totalCropsGlobal} tone="soil" />
-                            <StatCard icon="tractor" label={t('dash.materials')} value={stats.totalMaterials} tone="water" />
-                            <StatCard icon="chart" label={t('dash.prices_n')} value={stats.totalPriceIndexes} tone="gold" />
+                            <StatCard index={0} icon="users" label={t('dash.farmers')} value={stats.totalFarmers} tone="green" trend={{ up: true, v: '+8%' }} />
+                            <StatCard index={1} icon="sprout" label={t('dash.global_crops')} value={stats.totalCropsGlobal} tone="soil" />
+                            <StatCard index={2} icon="tractor" label={t('dash.materials')} value={stats.totalMaterials} tone="water" />
+                            <StatCard index={3} icon="chart" label={t('dash.prices_n')} value={stats.totalPriceIndexes} tone="gold" />
                         </>
                     )}
                 </div>
@@ -270,7 +309,7 @@ export default function Dashboard({ weather, stats, notifications, unreadCount }
                         {weather && (
                             <div style={{ padding: 20, background: 'linear-gradient(135deg, var(--green-700) 0%, #2f7d4f 100%)', borderRadius: 'var(--r-xl)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
                                 {/* Background icon */}
-                                <div style={{ position: 'absolute', top: -10, right: -10, opacity: .07 }}>
+                                <div style={{ position: 'absolute', top: -10, right: -10, opacity: .09, animation: 'float 6s ease-in-out infinite' }}>
                                     <Icon name="sun" size={130} color="#fff" />
                                 </div>
                                 <div style={{ position: 'relative' }}>
@@ -362,7 +401,7 @@ export default function Dashboard({ weather, stats, notifications, unreadCount }
                                     <p style={{ fontSize: 13, color: 'var(--ink-3)', textAlign: 'center', padding: '20px 0' }}>
                                         {t('dash.no_alerts')}
                                     </p>
-                                ) : notifs.map((n) => (
+                                ) : notifs.map((n, notifIndex) => (
                                     <div key={n.id} style={{
                                         padding: '12px 14px',
                                         borderRadius: 12,
@@ -370,6 +409,10 @@ export default function Dashboard({ weather, stats, notifications, unreadCount }
                                         borderColor: n.is_read ? 'var(--line)' : 'rgba(47,125,79,.2)',
                                         background: n.is_read ? 'var(--surface-2)' : 'var(--green-wash)',
                                         position: 'relative',
+                                        borderLeft: !n.is_read ? '3px solid var(--green)' : undefined,
+                                        animation: !n.is_read
+                                            ? `slideIn .25s ease ${notifIndex * 60}ms both, pulseUnread 2s .5s infinite`
+                                            : `slideIn .25s ease ${notifIndex * 60}ms both`,
                                     }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 4 }}>
                                             <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}>
@@ -401,10 +444,22 @@ export default function Dashboard({ weather, stats, notifications, unreadCount }
                             { href: 'irrigations.index', label: t('dash.quick_irr'), sub: t('dash.quick_irr_sub'), icon: 'droplet', tone: ['var(--water-tint)', 'var(--water)'] },
                             { href: 'tools.index', label: t('dash.quick_tools'), sub: t('dash.quick_tools_sub'), icon: 'tractor', tone: ['var(--soil-tint)', 'var(--soil)'] },
                         ].map(({ href, label, sub, icon, tone }) => (
-                            <Link key={href} href={route(href)} style={{ padding: '18px 20px', background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 'var(--r-lg)', display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', transition: 'box-shadow .15s, border-color .15s' }}
-                                onMouseOver={e => { e.currentTarget.style.boxShadow = 'var(--shadow)'; e.currentTarget.style.borderColor = tone[1]; }}
-                                onMouseOut={e => { e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = 'var(--line)'; }}>
-                                <div style={{ width: 44, height: 44, borderRadius: 12, background: tone[0], color: tone[1], display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                            <Link key={href} href={route(href)} style={{ padding: '18px 20px', background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 'var(--r-lg)', display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', transition: 'box-shadow .2s cubic-bezier(.4,0,.2,1), border-color .2s, border-bottom .2s' }}
+                                onMouseOver={e => {
+                                    e.currentTarget.style.boxShadow = 'var(--shadow)';
+                                    e.currentTarget.style.borderColor = tone[1];
+                                    e.currentTarget.style.borderBottom = `3px solid ${tone[1]}`;
+                                    const ico = e.currentTarget.querySelector('.agri-quick-icon');
+                                    if (ico) ico.style.animation = 'iconBounce .5s ease';
+                                }}
+                                onMouseOut={e => {
+                                    e.currentTarget.style.boxShadow = 'none';
+                                    e.currentTarget.style.borderColor = 'var(--line)';
+                                    e.currentTarget.style.borderBottom = '';
+                                    const ico = e.currentTarget.querySelector('.agri-quick-icon');
+                                    if (ico) ico.style.animation = '';
+                                }}>
+                                <div className="agri-quick-icon" style={{ width: 44, height: 44, borderRadius: 12, background: tone[0], color: tone[1], display: 'grid', placeItems: 'center', flexShrink: 0 }}>
                                     <Icon name={icon} size={22} color={tone[1]} />
                                 </div>
                                 <div>

@@ -1,0 +1,14 @@
+Materials (from MaterialSeeder)
+==================================
+
+1.  Tracteur John Deere 5055
+2.  Tracteur Massey Ferguson 265
+3.  Tracteur Fendt 724 Vario
+4.  Pompe à eau centrifuge 5.5kW
+5.  Pompe à eau solaire 2kW
+6.  Engrais NPK 15-15-15 (50kg)
+7.  Compost Organique Bio (40kg)
+8.  Charrue à disques 3 corps
+9.  Semoir pneumatique 6 rangs
+10. Graines Blé Dur Carioca (50kg)
+11. Graines Maïs hybride F1 (25kg)

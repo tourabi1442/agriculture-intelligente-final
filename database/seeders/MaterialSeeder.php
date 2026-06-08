@@ -22,7 +22,7 @@ class MaterialSeeder extends Seeder
                 'price' => 250.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/tractor-rouge/500/350',
+                'image_url' => '/images/material_names/Tracteur John Deere.jpg',
             ],
             [
                 'name_fr' => 'Tracteur Massey Ferguson 265',
@@ -35,7 +35,7 @@ class MaterialSeeder extends Seeder
                 'price' => 280.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/tractor-vert/500/350',
+                'image_url' => '/images/material_names/Tracteur Massey Ferguson 265.jpg',
             ],
             [
                 'name_fr' => 'Tracteur Fendt 724 Vario',
@@ -48,7 +48,7 @@ class MaterialSeeder extends Seeder
                 'price' => 450.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/tractor-moderne/500/350',
+                'image_url' => '/images/material_names/Tracteur Fendt 724 Vario.jpg',
             ],
             [
                 'name_fr' => 'Pompe à eau centrifuge 5.5kW',
@@ -61,7 +61,7 @@ class MaterialSeeder extends Seeder
                 'price' => 45.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/pompe-eau/500/350',
+                'image_url' => '/images/material_names/Pompe à eau centrifuge 5.5kW.jpg',
             ],
             [
                 'name_fr' => 'Pompe à eau solaire 2kW',
@@ -74,7 +74,7 @@ class MaterialSeeder extends Seeder
                 'price' => 80.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/pompe-solaire/500/350',
+                'image_url' => '/images/material_names/Pompe à eau solaire 2kW.jpg',
             ],
             [
                 'name_fr' => 'Engrais NPK 15-15-15 (50kg)',
@@ -87,7 +87,7 @@ class MaterialSeeder extends Seeder
                 'price' => 35.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/engrais-npk/500/350',
+                'image_url' => '/images/material_names/Engrais NPK 15-15-15 (50kg).jpg',
             ],
             [
                 'name_fr' => 'Compost Organique Bio (40kg)',
@@ -100,7 +100,7 @@ class MaterialSeeder extends Seeder
                 'price' => 25.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/compost-bio/500/350',
+                'image_url' => '/images/material_names/Compost Organique Bio (40kg).jpg',
             ],
             [
                 'name_fr' => 'Charrue à disques 3 corps',
@@ -113,7 +113,7 @@ class MaterialSeeder extends Seeder
                 'price' => 25.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/charrue-labour/500/350',
+                'image_url' => '/images/material_names/Charrue à disques 3 corps.jpg',
             ],
             [
                 'name_fr' => 'Semoir pneumatique 6 rangs',
@@ -126,7 +126,7 @@ class MaterialSeeder extends Seeder
                 'price' => 40.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/semoir-agricole/500/350',
+                'image_url' => '/images/material_names/Semoir pneumatique 6 rangs.jpg',
             ],
             [
                 'name_fr' => 'Graines Blé Dur Carioca (50kg)',
@@ -139,7 +139,7 @@ class MaterialSeeder extends Seeder
                 'price' => 120.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/ble-dur/500/350',
+                'image_url' => '/images/material_names/Graines Blé Dur Carioca (50kg).jpg',
             ],
             [
                 'name_fr' => 'Graines Maïs hybride F1 (25kg)',
@@ -152,7 +152,7 @@ class MaterialSeeder extends Seeder
                 'price' => 85.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://picsum.photos/seed/mais-graines/500/350',
+                'image_url' => '/images/material_names/Graines Maïs hybride F1 (25kg).jpg',
             ],
         ];
 

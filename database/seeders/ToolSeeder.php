@@ -23,7 +23,7 @@ class ToolSeeder extends Seeder
                 'price' => 450.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/tractor/farm?lock=1',
+                'image_url' => '/images/tools_names/Tracteurs & Engins/Tracteur John Deere 5075E (75 CV).webp',
             ],
             [
                 'name_fr' => 'Tracteur Massey Ferguson 240 (45 CV)',
@@ -35,7 +35,7 @@ class ToolSeeder extends Seeder
                 'price' => 320.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/tractor/agriculture?lock=2',
+                'image_url' => '/images/tools_names/Tracteurs & Engins/Tracteur Massey Ferguson 240 (45 CV).jpg',
             ],
             [
                 'name_fr' => 'Motoculteur thermique 9 CV',
@@ -47,7 +47,7 @@ class ToolSeeder extends Seeder
                 'price' => 180.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/cultivator/garden?lock=3',
+                'image_url' => '/images/tools_names/Tracteurs & Engins/Motoculteur thermique 9 CV.jpg',
             ],
             [
                 'name_fr' => 'Charrue à disques 3 corps',
@@ -59,7 +59,7 @@ class ToolSeeder extends Seeder
                 'price' => 120.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/plow/field?lock=4',
+                'image_url' => '/images/tools_names/Tracteurs & Engins/Charrue à disques 3 corps.jpg',
             ],
             [
                 'name_fr' => 'Remorque agricole 5 tonnes',
@@ -71,7 +71,7 @@ class ToolSeeder extends Seeder
                 'price' => 150.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/trailer/harvest?lock=5',
+                'image_url' => '/images/tools_names/Tracteurs & Engins/Remorque agricole 5 tonnes.jpg',
             ],
 
             // ─── POMPES & IRRIGATION ─────────────────────────────────────────
@@ -85,7 +85,7 @@ class ToolSeeder extends Seeder
                 'price' => 80.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/pump/water?lock=6',
+                'image_url' => '/images/tools_names/Pompes & Irrigation/Pompe centrifuge électrique 2.jpg',
             ],
             [
                 'name_fr' => 'Pompe solaire immergée 24V/500W',
@@ -97,7 +97,7 @@ class ToolSeeder extends Seeder
                 'price' => 95.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/solar/energy?lock=7',
+                'image_url' => '/images/tools_names/Pompes & Irrigation/Pompe solaire immergée.jpg',
             ],
             [
                 'name_fr' => 'Kit goutte-à-goutte 1 hectare',
@@ -109,7 +109,7 @@ class ToolSeeder extends Seeder
                 'price' => 200.00,
                 'unit' => 'Semaine',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/drip/irrigation?lock=8',
+                'image_url' => '/images/tools_names/Pompes & Irrigation/Kit goutte-à-goutte 1 hectare.jpg',
             ],
             [
                 'name_fr' => 'Asperseur rotatif longue portée',
@@ -121,7 +121,7 @@ class ToolSeeder extends Seeder
                 'price' => 20.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/sprinkler/field?lock=9',
+                'image_url' => '/images/tools_names/Pompes & Irrigation/Asperseur rotatif longue portée.jpg',
             ],
             [
                 'name_fr' => 'Tuyau d\'arrosage armé 50 m',
@@ -133,7 +133,7 @@ class ToolSeeder extends Seeder
                 'price' => 15.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/hose/garden?lock=10',
+                'image_url' => '/images/tools_names/Pompes & Irrigation/Tuyau d\'arrosage armé.jpg',
             ],
             [
                 'name_fr' => 'Station météo agricole connectée',
@@ -145,7 +145,7 @@ class ToolSeeder extends Seeder
                 'price' => 60.00,
                 'unit' => 'Semaine',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/weather/station?lock=11',
+                'image_url' => '/images/tools_names/Pompes & Irrigation/Station météo agricole connectée.jpg',
             ],
 
             // ─── OUTILS MANUELS ──────────────────────────────────────────────
@@ -159,7 +159,7 @@ class ToolSeeder extends Seeder
                 'price' => 12.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/pickaxe/tool?lock=12',
+                'image_url' => '/images/tools_names/Outils Manuels/Pioche double face acier.jpg',
             ],
             [
                 'name_fr' => 'Bêche professionnelle inox',
@@ -171,7 +171,7 @@ class ToolSeeder extends Seeder
                 'price' => 7.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/spade/gardening?lock=13',
+                'image_url' => '/images/tools_names/Outils Manuels/Bêche professionnelle.jpg',
             ],
             [
                 'name_fr' => 'Râteau métallique 12 dents',
@@ -183,7 +183,7 @@ class ToolSeeder extends Seeder
                 'price' => 6.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/rake/garden?lock=14',
+                'image_url' => '/images/tools_names/Outils Manuels/Râteau métallique 12 dents.jpg',
             ],
             [
                 'name_fr' => 'Serfouette binette 3 en 1',
@@ -195,7 +195,7 @@ class ToolSeeder extends Seeder
                 'price' => 5.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/hoe/garden?lock=15',
+                'image_url' => '/images/tools_names/Outils Manuels/Serfouette binette 3 en 1.jpg',
             ],
             [
                 'name_fr' => 'Sécateur bypass professionnel',
@@ -207,7 +207,7 @@ class ToolSeeder extends Seeder
                 'price' => 4.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/pruning/garden?lock=16',
+                'image_url' => '/images/tools_names/Outils Manuels/Sécateur bypass professionnel.jpg',
             ],
             [
                 'name_fr' => 'Pulvérisateur à dos 16 L',
@@ -219,7 +219,7 @@ class ToolSeeder extends Seeder
                 'price' => 8.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/sprayer/agriculture?lock=17',
+                'image_url' => '/images/tools_names/Outils Manuels/Pulvérisateur à dos 16 L.jpg',
             ],
             [
                 'name_fr' => 'Transplantoir + fourchette de jardin',
@@ -231,7 +231,7 @@ class ToolSeeder extends Seeder
                 'price' => 3.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/trowel/planting?lock=18',
+                'image_url' => '/images/tools_names/Outils Manuels/Transplantoir + fourchette de jardin.jpg',
             ],
 
             // ─── OUTILS ÉLECTRIQUES ──────────────────────────────────────────
@@ -245,7 +245,7 @@ class ToolSeeder extends Seeder
                 'price' => 35.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/electric/tiller?lock=19',
+                'image_url' => '/images/tools_names/Outils Électriques/Motoculteur électrique 800.jpg',
             ],
             [
                 'name_fr' => 'Tronçonneuse thermique 52 cc',
@@ -257,7 +257,7 @@ class ToolSeeder extends Seeder
                 'price' => 30.00,
                 'unit' => 'Jour',
                 'is_available' => false,
-                'image_url' => 'https://loremflickr.com/500/350/chainsaw/wood?lock=20',
+                'image_url' => '/images/tools_names/Outils Électriques/Tronçonneuse thermique 52 cc.jpg',
             ],
             [
                 'name_fr' => 'Débroussailleuse thermique 1 200 W',
@@ -269,7 +269,7 @@ class ToolSeeder extends Seeder
                 'price' => 25.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/grass/cutter?lock=21',
+                'image_url' => '/images/tools_names/Outils Électriques/Débroussailleuse thermique 1 200 W.jpg',
             ],
             [
                 'name_fr' => 'Pulvérisateur à moteur thermique',
@@ -281,7 +281,7 @@ class ToolSeeder extends Seeder
                 'price' => 45.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/motorized/sprayer?lock=22',
+                'image_url' => '/images/tools_names/Outils Électriques/Pulvérisateur à moteur thermique.jpg',
             ],
             [
                 'name_fr' => 'Tondeuse à gazon thermique 4 CV',
@@ -293,7 +293,7 @@ class ToolSeeder extends Seeder
                 'price' => 35.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/lawn/mower?lock=23',
+                'image_url' => '/images/tools_names/Outils Électriques/Tondeuse à gazon thermique 4 CV.jpg',
             ],
 
             // ─── PROTECTION & SÉCURITÉ ───────────────────────────────────────
@@ -307,7 +307,7 @@ class ToolSeeder extends Seeder
                 'price' => 5.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/gloves/work?lock=24',
+                'image_url' => '/images/tools_names/Protection & Sécurité/Gants de travail cuir renforcés.jpg',
             ],
             [
                 'name_fr' => 'Casque de protection forestier',
@@ -319,7 +319,7 @@ class ToolSeeder extends Seeder
                 'price' => 8.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/helmet/safety?lock=25',
+                'image_url' => '/images/tools_names/Protection & Sécurité/Casque de protection forestier.jpg',
             ],
             [
                 'name_fr' => 'Combinaison de travail imperméable',
@@ -331,7 +331,7 @@ class ToolSeeder extends Seeder
                 'price' => 6.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/protective/suit?lock=26',
+                'image_url' => '/images/tools_names/Protection & Sécurité/Combinaison de travail imperméable.jpg',
             ],
             [
                 'name_fr' => 'Masque respiratoire demi-visage FFP3',
@@ -343,7 +343,7 @@ class ToolSeeder extends Seeder
                 'price' => 7.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/respirator/safety?lock=27',
+                'image_url' => '/images/tools_names/Protection & Sécurité/Masque respiratoire demi-visage FFP3.jpg',
             ],
 
             // ─── MESURE & CONTRÔLE ───────────────────────────────────────────
@@ -357,7 +357,7 @@ class ToolSeeder extends Seeder
                 'price' => 7.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/soil/moisture?lock=28',
+                'image_url' => '/images/tools_names/Mesure & Contrôle/Humidimètre digital sol professionnel.jpg',
             ],
             [
                 'name_fr' => 'pH-mètre électronique ± 0.01',
@@ -369,7 +369,7 @@ class ToolSeeder extends Seeder
                 'price' => 9.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/soil/testing?lock=29',
+                'image_url' => '/images/tools_names/Mesure & Contrôle/pH-mètre électronique ± 0.01.jpg',
             ],
             [
                 'name_fr' => 'Thermomètre de sol professionnel',
@@ -381,7 +381,7 @@ class ToolSeeder extends Seeder
                 'price' => 6.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/soil/temperature?lock=30',
+                'image_url' => '/images/tools_names/Mesure & Contrôle/Thermomètre de sol professionnel.jpg',
             ],
             [
                 'name_fr' => 'Luxmètre numérique (éclairage serre)',
@@ -393,7 +393,7 @@ class ToolSeeder extends Seeder
                 'price' => 8.00,
                 'unit' => 'Jour',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/greenhouse/light?lock=31',
+                'image_url' => '/images/tools_names/Mesure & Contrôle/Luxmètre numérique(.jpg',
             ],
 
             // ─── ENGRAIS & INTRANTS ──────────────────────────────────────────
@@ -407,7 +407,7 @@ class ToolSeeder extends Seeder
                 'price' => 85.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/fertilizer/field?lock=32',
+                'image_url' => '/images/tools_names/Engrais & Intrants/Engrais NPK 15-15-15.jpg',
             ],
             [
                 'name_fr' => 'Compost organique certifié (40 kg)',
@@ -419,7 +419,7 @@ class ToolSeeder extends Seeder
                 'price' => 45.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/compost/organic?lock=33',
+                'image_url' => '/images/tools_names/Engrais & Intrants/Compost organique certifié (40 kg).jpg',
             ],
             [
                 'name_fr' => 'Fongicide cuivre oxychlorure 1 kg',
@@ -431,7 +431,7 @@ class ToolSeeder extends Seeder
                 'price' => 35.00,
                 'unit' => 'Unité',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/crop/disease?lock=34',
+                'image_url' => '/images/tools_names/Engrais & Intrants/Fongicide cuivre oxychlorure 1 kg.jpg',
             ],
             [
                 'name_fr' => 'Herbicide sélectif céréales (1 L)',
@@ -443,7 +443,7 @@ class ToolSeeder extends Seeder
                 'price' => 55.00,
                 'unit' => 'Unité',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/weed/control?lock=35',
+                'image_url' => '/images/tools_names/Engrais & Intrants/Herbicide sélectif céréales (1 L).jpg',
             ],
             [
                 'name_fr' => 'Insecticide biologique Bt (500 g)',
@@ -455,7 +455,7 @@ class ToolSeeder extends Seeder
                 'price' => 40.00,
                 'unit' => 'Unité',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/agriculture/pest?lock=36',
+                'image_url' => '/images/tools_names/Engrais & Intrants/Insecticide biologique Bt (500 g).jpg',
             ],
 
             // ─── SEMENCES ────────────────────────────────────────────────────
@@ -469,7 +469,7 @@ class ToolSeeder extends Seeder
                 'price' => 120.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/wheat/seeds?lock=37',
+                'image_url' => '/images/tools_names/Semences/Semences de blé tendre certifiées (50 kg).jpg',
             ],
             [
                 'name_fr' => 'Semences tomate F1 Cobra (1 000 graines)',
@@ -481,7 +481,7 @@ class ToolSeeder extends Seeder
                 'price' => 95.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/tomato/seeds?lock=38',
+                'image_url' => '/images/tools_names/Semences/Semences tomate F1 Cobra (1 000 graines).jpg',
             ],
             [
                 'name_fr' => 'Semences d\'orge Tamelalt (50 kg)',
@@ -493,7 +493,7 @@ class ToolSeeder extends Seeder
                 'price' => 90.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/barley/grain?lock=39',
+                'image_url' => '/images/tools_names/Semences/Semences d\'orge Tamelalt (50 kg).jpg',
             ],
             [
                 'name_fr' => 'Semences maïs hybride Pioneer P0216 (80 000 graines)',
@@ -505,7 +505,7 @@ class ToolSeeder extends Seeder
                 'price' => 180.00,
                 'unit' => 'Sac',
                 'is_available' => true,
-                'image_url' => 'https://loremflickr.com/500/350/corn/maize?lock=40',
+                'image_url' => '/images/tools_names/Semences/Semences maïs hybride Pioneer P0216 (80 000 graines).jpg',
             ],
         ];
 

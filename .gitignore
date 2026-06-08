@@ -22,3 +22,5 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+.CLAUDE_CODE_PROMPT.md
+.QUICK_START.md

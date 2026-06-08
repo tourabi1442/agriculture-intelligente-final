@@ -247,18 +247,15 @@ export default function ToolsIndex({ tools = [], userRole = 'farmer' }) {
                             >
                                 {/* Image */}
                                 <div className={`h-44 bg-gradient-to-br ${CATEGORY_COLORS[t.category]?.bg || 'from-slate-100 to-slate-50'} flex items-center justify-center relative overflow-hidden`}>
-                                    {t.image_url && t.image_url.trim() !== '' ? (
-                                        <img
-                                            src={t.image_url}
-                                            alt={t.name_fr}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                            onError={(e) => { e.target.style.display = 'none'; }}
-                                        />
-                                    ) : (
-                                        <span className="text-7xl select-none group-hover:scale-125 transition-transform duration-300">
-                                            {CATEGORY_ICONS[t.category] || '🔧'}
-                                        </span>
-                                    )}
+                                    <span className="text-7xl select-none group-hover:scale-125 transition-transform duration-300">
+                                        {CATEGORY_ICONS[t.category] || '🔧'}
+                                    </span>
+                                    <img
+                                        src={t.image_url && t.image_url.trim() !== '' ? t.image_url : '/images/placeholder.svg'}
+                                        alt={t.name_fr}
+                                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        onError={(e) => { e.currentTarget.src = '/images/placeholder.svg'; e.currentTarget.onerror = null; }}
+                                    />
                                     <div className="absolute top-3 right-3">
                                         <span className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold shadow-md backdrop-blur-sm ${
                                             t.is_available ? 'bg-emerald-500/90 text-white' : 'bg-rose-500/90 text-white'
@@ -325,12 +322,14 @@ export default function ToolsIndex({ tools = [], userRole = 'farmer' }) {
             {selectedTool && (
                 <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={() => setSelectedTool(null)}>
                     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-                        <div className={`h-56 bg-gradient-to-br ${CATEGORY_COLORS[selectedTool.category]?.bg || 'from-slate-100 to-slate-50'} flex items-center justify-center relative`}>
-                            {selectedTool.image_url && selectedTool.image_url.trim() !== '' ? (
-                                <img src={selectedTool.image_url} alt={selectedTool.name_fr} className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; }} />
-                            ) : (
-                                <span className="text-8xl">{CATEGORY_ICONS[selectedTool.category] || '🔧'}</span>
-                            )}
+                        <div className={`h-56 bg-gradient-to-br ${CATEGORY_COLORS[selectedTool.category]?.bg || 'from-slate-100 to-slate-50'} flex items-center justify-center relative overflow-hidden`}>
+                            <span className="text-8xl">{CATEGORY_ICONS[selectedTool.category] || '🔧'}</span>
+                            <img
+                                src={selectedTool.image_url && selectedTool.image_url.trim() !== '' ? selectedTool.image_url : '/images/placeholder.svg'}
+                                alt={selectedTool.name_fr}
+                                className="absolute inset-0 w-full h-full object-cover"
+                                onError={(e) => { e.currentTarget.src = '/images/placeholder.svg'; e.currentTarget.onerror = null; }}
+                            />
                             <button onClick={() => setSelectedTool(null)} className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-2 hover:bg-white/90">
                                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                             </button>

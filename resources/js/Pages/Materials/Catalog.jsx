@@ -247,14 +247,15 @@ export default function Catalog({ materials, userRole }) {
                             >
                                 {/* Image Header with Gradient */}
                                 <div className={`h-40 bg-gradient-to-br ${categoryColors[m.category]?.bg || 'from-slate-100 to-slate-50'} dark:from-slate-800 dark:to-slate-900 flex items-center justify-center relative overflow-hidden`}>
-                                    {/* Image if available */}
-                                    {m.image_url && m.image_url.trim() !== '' ? (
-                                        <img src={m.image_url} alt={m.name_fr} className="w-full h-full object-cover" />
-                                    ) : (
-                                        <span className="text-7xl select-none group-hover:scale-125 transition-transform duration-300 drop-shadow-sm">
-                                            {categoryIcons[m.category] || '📦'}
-                                        </span>
-                                    )}
+                                    <span className="text-7xl select-none group-hover:scale-125 transition-transform duration-300 drop-shadow-sm">
+                                        {categoryIcons[m.category] || '📦'}
+                                    </span>
+                                    <img
+                                        src={m.image_url && m.image_url.trim() !== '' ? m.image_url : '/images/placeholder.svg'}
+                                        alt={m.name_fr}
+                                        className="absolute inset-0 w-full h-full object-cover"
+                                        onError={(e) => { e.currentTarget.src = '/images/placeholder.svg'; e.currentTarget.onerror = null; }}
+                                    />
 
                                     {/* Availability Badge */}
                                     <div className="absolute top-3 right-3">
@@ -345,12 +346,14 @@ export default function Catalog({ materials, userRole }) {
                 <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={() => setSelectedMaterial(null)}>
                     <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
                         {/* Header Image */}
-                        <div className={`h-48 bg-gradient-to-br ${categoryColors[selectedMaterial.category]?.bg || 'from-slate-100 to-slate-50'} flex items-center justify-center relative`}>
-                            {selectedMaterial.image_url && selectedMaterial.image_url.trim() !== '' ? (
-                                <img src={selectedMaterial.image_url} alt={selectedMaterial.name_fr} className="w-full h-full object-cover" />
-                            ) : (
-                                <span className="text-8xl">{categoryIcons[selectedMaterial.category] || '📦'}</span>
-                            )}
+                        <div className={`h-48 bg-gradient-to-br ${categoryColors[selectedMaterial.category]?.bg || 'from-slate-100 to-slate-50'} flex items-center justify-center relative overflow-hidden`}>
+                            <span className="text-8xl">{categoryIcons[selectedMaterial.category] || '📦'}</span>
+                            <img
+                                src={selectedMaterial.image_url && selectedMaterial.image_url.trim() !== '' ? selectedMaterial.image_url : '/images/placeholder.svg'}
+                                alt={selectedMaterial.name_fr}
+                                className="absolute inset-0 w-full h-full object-cover"
+                                onError={(e) => { e.currentTarget.src = '/images/placeholder.svg'; e.currentTarget.onerror = null; }}
+                            />
                             <button onClick={() => setSelectedMaterial(null)} className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-2 hover:bg-white/90">
                                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                             </button>

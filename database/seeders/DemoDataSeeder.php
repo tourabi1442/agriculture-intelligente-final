@@ -78,10 +78,47 @@ class DemoDataSeeder extends Seeder
             return;
         }
 
+        // 1. Enrich the EXISTING login farmer accounts so their own Cultures &
+        //    Irrigation pages look full when you log in (these pages are scoped
+        //    to the authenticated user).
+        $this->enrichExistingFarmers($cropTypes);
+
+        // 2. Add brand-new demo farmers (visible in the Admin user list & stats).
         $this->seedFarmers($cropTypes);
+
+        // 3. Extra market products.
         $this->seedExtraPrices();
 
         $this->command->info('DemoDataSeeder: bulk demo data created.');
+    }
+
+    /**
+     * Add extra cultures + irrigation history to every farmer that already
+     * exists (the real login accounts created by DatabaseSeeder).
+     */
+    protected function enrichExistingFarmers($cropTypes): void
+    {
+        $farmers = User::where('role', 'farmer')->get();
+        $statuses = ['Growing', 'Growing', 'Growing', 'Planted', 'Harvested'];
+
+        foreach ($farmers as $farmer) {
+            // Give each existing farmer 3 more cultures with full histories
+            $chosen = $cropTypes->random(min(3, $cropTypes->count()));
+
+            foreach ($chosen as $crop) {
+                $surface = round(rand(30, 1200) / 100, 2);
+                $culture = Culture::create([
+                    'user_id'         => $farmer->id,
+                    'crop_type_id'    => $crop->id,
+                    'surface'         => $surface,
+                    'plantation_date' => Carbon::now()->subDays(rand(40, 400)),
+                    'status'          => $statuses[array_rand($statuses)],
+                    'last_watered_at' => Carbon::now()->subHours(rand(2, 120)),
+                ]);
+
+                $this->seedIrrigations($culture, $crop, $surface);
+            }
+        }
     }
 
     /**
